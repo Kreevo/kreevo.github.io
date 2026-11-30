@@ -668,6 +668,12 @@
   .bn-when { margin-top: 14px; font-size: 13px; color: rgba(255,255,255,.72); }
   .bn-when u { text-decoration: none; color: #fff; font-weight: 500; }
   .bignews.live .bn-clock { display: none; }
+  .bn-old { opacity: .5; font-weight: 700; margin-right: 6px; }
+  .bn-sub { margin-top: 8px; font-size: 14px; line-height: 1.45; color: rgba(255,255,255,.78); }
+  .bn-sub b { color: #fff; }
+  .bn-cta { display: inline-block; margin-top: 2px; padding: 11px 22px; border-radius: 999px; background: #fff; color: #111114; font: 800 14px/1 'Montserrat', sans-serif; box-shadow: 0 10px 30px -8px rgba(118,120,255,.8); }
+  .product-card.bf-best { position: relative; outline: 2px solid #7678ff; box-shadow: 0 24px 60px -20px rgba(118,120,255,.65); }
+  .product-card.bf-best::before { content: "BLACK FRIDAY · BEST DEAL"; position: absolute; z-index: 3; top: 14px; left: 14px; padding: 7px 12px; border-radius: 999px; background: #ff6228; color: #fff; font: 800 11px/1 'Montserrat', sans-serif; letter-spacing: .08em; box-shadow: 0 8px 20px -6px rgba(255,98,40,.7); }
   @media (max-width: 520px) { .bignews { padding: 18px 14px 20px; border-radius: 22px; } .bn-clock { gap: 6px; } .bn-clock div { min-width: 0; flex: 1; } .bn-clock b { font-size: 26px; } }
 </style>
 </head>
@@ -688,11 +694,12 @@
 
 <!-- HERO -->
 <section class="hero">
-  <a class="bignews" id="bignews" href="https://www.instagram.com/kreevo.assets/" target="_blank" rel="noopener">
-    <div class="bn-top"><span class="bn-dot"></span><span id="bnLabel">BIG NEWS</span></div>
-    <div class="bn-title" id="bnTitle">Something big is coming.</div>
+  <a class="bignews" id="bignews" data-gumroad-overlay-checkout="true" href="https://kreevo.gumroad.com/l/bundle">
+    <div class="bn-top"><span class="bn-dot"></span><span id="bnLabel">BLACK FRIDAY</span></div>
+    <div class="bn-title" id="bnTitle">All 6 Kreevo tools: <s class="bn-old">$19.99</s> $15.99</div>
+    <div class="bn-sub" id="bnSub">Kreevo Bundle · MotionType 2.2, Titles, Kinetic, CreatorStash, 264 SFX, Crash Guard · <b>save 63%</b> vs. separately</div>
     <div class="bn-clock" id="bnClock"><div><b id="bnD">00</b><small>days</small></div><div><b id="bnH">00</b><small>hours</small></div><div><b id="bnM">00</b><small>min</small></div><div><b id="bnS">00</b><small>sec</small></div></div>
-    <div class="bn-when" id="bnWhen">November 11 · follow <u>@kreevo.assets</u> so you don't miss it</div>
+    <div class="bn-when" id="bnWhen"><span class="bn-cta">Get the Bundle →</span></div>
   </a>
   <div class="hero-badge">After Effects · Premiere Pro · SFX</div>
   <h1>Tools for<br>editors who<br><em>move fast.</em></h1>
@@ -765,7 +772,7 @@
 
       <div class="product-card" data-cat="bundle" onclick="if(!event.target.closest('a')){var b=this.querySelector('a.btn-buy');if(b)b.click();}">
         <div class="product-img has-cover">
-          <img src="assets/brand/bundle_cover7.jpg" alt="Kreevo Bundle" loading="lazy">
+          <img src="assets/brand/bundle_cover8.jpg" alt="Kreevo Bundle" loading="lazy">
         </div>
         <div class="product-info">
           <div class="product-cat">All 6 tools</div>
@@ -779,7 +786,7 @@
       </div>
       <div class="product-card" data-cat="ae" onclick="if(!event.target.closest('a'))openModal('motiontype')">
         <div class="product-img has-cover">
-          <img src="assets/brand/mt_cover.jpg" alt="motiontype" loading="lazy">
+          <img src="assets/brand/mt_cover22.jpg" alt="motiontype" loading="lazy">
           
         </div>
         <div class="product-info">
@@ -1226,25 +1233,26 @@ window.addEventListener('scroll', () => {
 });
 </script>
 <script>
-// BIG NEWS countdown -> Launch Day, Nov 11 2026 12 PM ET (17:00 UTC)
+// BLACK FRIDAY banner -> Kreevo Bundle, counts down to the end of the sale (Dec 1 23:59 ET).
+// After that it turns into a quiet "MotionType 2.2" note and the Bundle card loses its ribbon.
 (function () {
-  var T = Date.UTC(2026, 10, 11, 17, 0, 0), el = document.getElementById('bignews');
+  var END = Date.parse('2026-12-02T04:59:00Z'), el = document.getElementById('bignews');
   if (!el) return;
   function two(n) { return (n < 10 ? '0' : '') + n; }
-  try {
-    var local = new Date(T).toLocaleString([], { month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' });
-    document.getElementById('bnWhen').innerHTML = local + ' your time · follow <u>@kreevo.assets</u> so you don\'t miss it';
-  } catch (e) {}
+  function after() {
+    el.classList.add('live');
+    el.removeAttribute('data-gumroad-overlay-checkout');
+    document.getElementById('bnLabel').textContent = 'NEW';
+    document.getElementById('bnTitle').textContent = 'MotionType 2.2 is here';
+    document.getElementById('bnSub').textContent = 'Letter & line spacing, multi-line text and smoother Premiere Pro templates. Free update.';
+    document.getElementById('bnWhen').innerHTML = '<span class="bn-cta">See MotionType →</span>';
+    el.href = '#featured';
+  }
+  if (Date.now() > END) { after(); return; }
+  var card = document.querySelector('.product-card[data-cat="bundle"]'); if (card) card.classList.add('bf-best');
   function tick() {
-    var ms = T - Date.now();
-    if (ms <= 0) {
-      el.classList.add('live');
-      document.getElementById('bnLabel').textContent = "IT'S HERE";
-      document.getElementById('bnTitle').textContent = 'The big news is out. See what\'s new →';
-      document.getElementById('bnWhen').innerHTML = 'Tap to see it';
-      el.href = '#featured'; el.removeAttribute('target');
-      return;
-    }
+    var ms = END - Date.now();
+    if (ms <= 0) { after(); if (card) card.classList.remove('bf-best'); return; }
     var s = Math.floor(ms / 1000);
     document.getElementById('bnD').textContent = two(Math.floor(s / 86400));
     document.getElementById('bnH').textContent = two(Math.floor(s % 86400 / 3600));
