@@ -1234,19 +1234,17 @@ window.addEventListener('scroll', () => {
 </script>
 <script>
 // BLACK FRIDAY banner -> Kreevo Bundle, counts down to the end of the sale (Dec 1 23:59 ET).
-// After that it turns into a quiet "MotionType 2.2" note and the Bundle card loses its ribbon.
+// After that it stays a Bundle banner (no countdown) and the Bundle card loses its ribbon.
 (function () {
   var END = Date.parse('2026-12-02T04:59:00Z'), el = document.getElementById('bignews');
   if (!el) return;
   function two(n) { return (n < 10 ? '0' : '') + n; }
   function after() {
     el.classList.add('live');
-    el.removeAttribute('data-gumroad-overlay-checkout');
-    document.getElementById('bnLabel').textContent = 'NEW';
-    document.getElementById('bnTitle').textContent = 'MotionType 2.2 is here';
-    document.getElementById('bnSub').textContent = 'Letter & line spacing, multi-line text and smoother Premiere Pro templates. Free update.';
-    document.getElementById('bnWhen').innerHTML = '<span class="bn-cta">See MotionType →</span>';
-    el.href = '#featured';
+    document.getElementById('bnLabel').textContent = 'BEST VALUE';
+    document.getElementById('bnTitle').textContent = 'All 6 Kreevo tools for $19.99';
+    document.getElementById('bnSub').innerHTML = 'Kreevo Bundle · MotionType 2.2, Titles, Kinetic, CreatorStash, 264 SFX, Crash Guard · <b>save 55%</b> vs. separately';
+    document.getElementById('bnWhen').innerHTML = '<span class="bn-cta">Get the Bundle →</span>';
   }
   if (Date.now() > END) { after(); return; }
   var card = document.querySelector('.product-card[data-cat="bundle"]'); if (card) card.classList.add('bf-best');
