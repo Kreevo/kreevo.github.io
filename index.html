@@ -1308,5 +1308,59 @@ window.addEventListener('scroll', () => {
   try { Object.keys(products).forEach(function (k) { var p = products[k], m = /^\$(\d+\.\d\d)$/.exec(p.price || ''); if (m) p.price = '<s class="bf-old">$' + m[1] + '</s>$' + bf(m[1]); }); } catch (e) {}
 })();
 </script>
+
+<!-- New Year Sale 2026/27: Bundle -40% (code NY40 via link), everything else -30% (Gumroad code NEWYEAR, auto-applied, universal).
+     Runs by itself from Dec 25 00:00 to Jan 1 23:59 Tashkent (2026-12-24T19:00Z .. 2027-01-01T18:59Z), then switches itself off. -->
+<style>
+  .product-card.ny-best { position: relative; outline: 2px solid #7678ff; box-shadow: 0 24px 60px -20px rgba(118,120,255,.65); }
+  .product-card.ny-best::before { content: "NEW YEAR · BEST DEAL"; position: absolute; z-index: 3; top: 14px; left: 14px; padding: 7px 12px; border-radius: 999px; background: #ff3d6e; color: #fff; font: 800 11px/1 'Montserrat', sans-serif; letter-spacing: .08em; box-shadow: 0 8px 20px -6px rgba(255,61,110,.7); }
+</style>
+<script>
+(function () {
+  var START = Date.parse('2026-12-24T19:00:00Z'), END = Date.parse('2027-01-01T18:59:00Z'), now = Date.now();
+  if (now < START || now > END) return;
+  var BUNDLE_URL = 'https://kreevo.gumroad.com/l/bundle/NY40';
+  function off(txt, k) { return (Math.round(parseFloat(txt) * 100 * k) / 100).toFixed(2); }
+  // banner
+  var el = document.getElementById('bignews');
+  if (el) {
+    el.classList.remove('live'); el.href = BUNDLE_URL;
+    document.getElementById('bnLabel').textContent = 'NEW YEAR SALE';
+    document.getElementById('bnTitle').textContent = 'All 7 Kreevo tools for $14.99';
+    document.getElementById('bnSub').innerHTML = 'Kreevo Bundle <b>-40%</b> (<s>$24.99</s>) · every other tool <b>-30%</b> · until Jan 1, 23:59 (GMT+5)';
+    document.getElementById('bnWhen').innerHTML = '<span class="bn-cta">Get the Bundle for $14.99 →</span>';
+    var two = function (n) { return (n < 10 ? '0' : '') + n; };
+    (function tick() {
+      var ms = END - Date.now(); if (ms <= 0) { location.reload(); return; }
+      var s = Math.floor(ms / 1000);
+      document.getElementById('bnD').textContent = two(Math.floor(s / 86400));
+      document.getElementById('bnH').textContent = two(Math.floor(s % 86400 / 3600));
+      document.getElementById('bnM').textContent = two(Math.floor(s % 3600 / 60));
+      document.getElementById('bnS').textContent = two(s % 60);
+      setTimeout(tick, 1000 - Date.now() % 1000);
+    })();
+  }
+  // product cards
+  document.querySelectorAll('.product-price').forEach(function (p) {
+    var n = p.firstChild; if (!n || n.nodeType !== 3) return;
+    var m = n.nodeValue.match(/\$(\d+\.\d\d)/); if (!m) return;
+    var card = p.closest('.product-card'), isB = card && card.getAttribute('data-cat') === 'bundle';
+    var w = document.createElement('b'); w.style.font = 'inherit'; w.style.color = 'inherit';
+    w.innerHTML = '<s class="bf-old">$' + m[1] + '</s>$' + off(m[1], isB ? 0.6 : 0.7) + ' ';
+    p.replaceChild(w, n);
+    var olds = p.querySelectorAll('span s'); for (var i = 0; i < olds.length; i++) olds[i].remove();
+    var tag = document.createElement('em'); tag.className = 'bf-tag'; tag.textContent = isB ? 'New Year -40%' : 'New Year -30%'; p.appendChild(tag);
+    if (isB) card.classList.add('ny-best');
+  });
+  // every Bundle link -> NY40; price text on buy buttons
+  document.querySelectorAll('a[href*="gumroad.com/l/bundle"]').forEach(function (a) { a.href = BUNDLE_URL; });
+  document.querySelectorAll('a[data-gumroad-overlay-checkout]').forEach(function (a) {
+    if (/\/LAUNCH/i.test(a.href) || a.querySelector('s') || a.id === 'bignews') return;
+    var k = /\/l\/bundle/.test(a.href) ? 0.6 : 0.7;
+    a.textContent = a.textContent.replace(/\$(\d+\.\d\d)/, function (_, v) { return '$' + off(v, k); });
+  });
+  try { Object.keys(products).forEach(function (key) { var p = products[key], m = /^\$(\d+\.\d\d)$/.exec(p.price || ''); if (m) p.price = '<s class="bf-old">$' + m[1] + '</s>$' + off(m[1], key === 'bundle' ? 0.6 : 0.7); }); } catch (e) {}
+})();
+</script>
 </body>
 </html>
