@@ -1310,14 +1310,14 @@ window.addEventListener('scroll', () => {
 </script>
 
 <!-- New Year Sale 2026/27: Bundle -40% (code NY40 via link), everything else -30% (Gumroad code NEWYEAR, auto-applied, universal).
-     Runs by itself from Dec 25 00:00 to Jan 1 23:59 Tashkent (2026-12-24T19:00Z .. 2027-01-01T18:59Z), then switches itself off. -->
+     Runs by itself from Dec 19 00:00 to Jan 1 23:59 Tashkent (2026-12-18T19:00Z .. 2027-01-01T18:59Z), then switches itself off. -->
 <style>
   .product-card.ny-best { position: relative; outline: 2px solid #7678ff; box-shadow: 0 24px 60px -20px rgba(118,120,255,.65); }
   .product-card.ny-best::before { content: "NEW YEAR · BEST DEAL"; position: absolute; z-index: 3; top: 14px; left: 14px; padding: 7px 12px; border-radius: 999px; background: #ff3d6e; color: #fff; font: 800 11px/1 'Montserrat', sans-serif; letter-spacing: .08em; box-shadow: 0 8px 20px -6px rgba(255,61,110,.7); }
 </style>
 <script>
 (function () {
-  var START = Date.parse('2026-12-24T19:00:00Z'), END = Date.parse('2027-01-01T18:59:00Z'), now = Date.now();
+  var START = Date.parse('2026-12-18T19:00:00Z'), END = Date.parse('2027-01-01T18:59:00Z'), now = Date.now();
   if (now < START || now > END) return;
   var BUNDLE_URL = 'https://kreevo.gumroad.com/l/bundle/NY40';
   function off(txt, k) { return (Math.round(parseFloat(txt) * 100 * k) / 100).toFixed(2); }
